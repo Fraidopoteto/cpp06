@@ -1,24 +1,53 @@
 #include <iostream>
 #include <cstdlib>
 #include <exception>
-#include "functions.hpp"
+#include <ctime>
+#include "Functions.hpp"
 #include "A.hpp"
 #include "B.hpp"
 #include "C.hpp"
 
 Base* generate(void) {
-	// TODO: Zufallszahl zwischen 0 und 2 würfeln (std::rand() % 3)
-	// TODO: Je nach Zahl new A(), new B() oder new C() zurückgeben
-	return NULL;
+	std::srand(static_cast<unsigned>(std::time(NULL)));
+
+	int idx = std::rand() % 3;
+
+	if (idx == 0){
+		return new A();
+	}
+
+	if (idx == 1){
+		return new B();
+	}
+
+	return new C();
 }
 
 void identify(Base* p) {
-	// TODO: Mit dynamic_cast<A*>(p), dynamic_cast<B*>(p), dynamic_cast<C*>(p) prüfen
-	// TODO: Wenn der zurückgegebene Pointer != NULL ist, "A", "B" oder "C" ausgeben
+	if (dynamic_cast<A*>(p) != NULL)
+		std::cout << "A" << std::endl;
+	else if (dynamic_cast<B*>(p) != NULL)
+		std::cout << "B" << std::endl;
+	else if (dynamic_cast<C*>(p) != NULL)
+		std::cout << "C" << std::endl;
 }
 
 void identify(Base& p) {
-	// WICHTIG: Hier darf KEIN Pointer vorkommen (also auch kein &p oder NULL)!
-	// TODO: Jeweils mit try { (void)dynamic_cast<A&>(p); ... } catch (std::exception&) {}
-	//       für A, B und C prüfen und den passenden Buchstaben ausgeben.
+	try {
+		(void)dynamic_cast<A&>(p);
+		std::cout << "A" << std::endl;
+		return;
+	} catch (std::exception&) {}
+
+	try {
+		(void)dynamic_cast<B&>(p);
+		std::cout << "B" << std::endl;
+		return;
+	} catch (std::exception&) {}
+
+	try {
+		(void)dynamic_cast<C&>(p);
+		std::cout << "C" << std::endl;
+		return;
+	} catch (std::exception&) {}
 }
